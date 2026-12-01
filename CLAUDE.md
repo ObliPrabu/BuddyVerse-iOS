@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-BuddyVerse (iOS) is a native SwiftUI port of the Android BuddyVerse app (sibling project at `~/AndroidStudioProjects/BuddyVerse`) — the same ~36 mini-games (the goal is 30+) plus static "connect with friends" content (jokes/riddles/trivia/conversation starters, all built-in, no AI generation of any kind), with local pass-and-play, vs-bot, and real internet multiplayer modes, sharing the same Firebase project as the Android app. This project was scaffolded and the bulk of its games ported by Claude Code directly from the current Android Kotlin source, not written by hand first.
+BuddyVerse (iOS) is a native SwiftUI port of the Android BuddyVerse app (sibling project at `~/AndroidStudioProjects/BuddyVerse`) — the same ~38 mini-games (the goal is 30+) plus static "connect with friends" content (jokes/riddles/trivia/conversation starters, all built-in, no AI generation of any kind), with local pass-and-play, vs-bot, and real internet multiplayer modes, sharing the same Firebase project as the Android app. This project was scaffolded and the bulk of its games ported by Claude Code directly from the current Android Kotlin source, not written by hand first.
 
 ## Commands
 
@@ -132,6 +132,10 @@ Unit tests live in the `BuddyVerseTests` target (`BuddyVerseTests/ChessEngineTes
 ### Checkers
 
 `Games/Checkers/` ports Android's Checkers: `CheckersEngine.swift` (`CheckersRules`, `CheckersBot`; American rules, compulsory jumps, multi-jumps entered one hop at a time, written from scratch), `CheckersOnline.swift` (`CheckersWire`: `<round>:MOVE:<sq>-<sq>-...`, `RESIGN`, `RESET`, `NEWGAME`/`NEWNO`, `DRAW`/`DRAWOK`/`DRAWNO`; seat `round % 2` plays Red and moves first, so colours swap each new game) and `CheckersView.swift` (the SwiftUI screen: vs bot, one phone, or two phones; the Black player sees the board turned around). Online is 2-player only (in `GameCatalog.realMultiplayerGames`, not `multiSeatMultiplayerGames`). There is no clock, takeback or move notification. `BuddyVerseTests/CheckersTests.swift` has 30 tests, including the published move counts from the starting position; the test target compiles `CheckersEngine.swift` and `CheckersOnline.swift` directly (see `project.yml`). Change the rules or messages here and in Android's `CheckersEngine.kt`/`CheckersOnline.kt` together. The Welcome screen's "Games you can play online with a friend" card counts `GameCatalog.realMultiplayerGames`.
+
+### Connect Four and Dots and Boxes
+
+`Games/ConnectFour/` and `Games/Dots/` port Android's two newest games (same folders of names: `*Engine.swift` rules + bot, `*Online.swift` wire, `ConnectFourView.swift` / `DotsBoxesView.swift` screens). Both: vs bot (EASY/MEDIUM/HARD), one phone, or two phones; 2-player online only (in `realMultiplayerGames`, not `multiSeatMultiplayerGames`); wire `<round>:MOVE:<col or edge>`, `RESIGN`, `RESET`, `NEWGAME`, `NEWNO`, no draw offers; seat `round % 2` is Red / the first player. Connect Four's cells are row*7+col, row 0 at the top. Dots and Boxes has 40 edges (0-19 horizontal row by row, 20-39 vertical row by row; numbering in the `Dots` comment) and a box-completing move keeps the turn, so the receiver derives whose turn it is from the board. `ConnectFourTests` and `DotsTests` (including the published Connect Four sequence counts and the Dots exact solver checked against brute force) compile the four logic files directly (see `project.yml` and `scripts/run_logic_tests.sh`). Change rules or messages here and in Android's `ConnectFour*.kt` / `Dots*.kt` together.
 
 ### Kindness section
 
