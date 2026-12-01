@@ -23,8 +23,9 @@ for f in "$ROOT"/BuddyVerse/Games/Expedition/*.swift; do
   cp "$f" "$PK/Sources/GameLogic/"
 done
 cp "$ROOT"/BuddyVerse/Games/Checkers/CheckersEngine.swift "$ROOT"/BuddyVerse/Games/Checkers/CheckersOnline.swift "$PK/Sources/GameLogic/"
+cp "$ROOT"/BuddyVerse/Games/ConnectFour/ConnectFourEngine.swift "$ROOT"/BuddyVerse/Games/ConnectFour/ConnectFourOnline.swift "$ROOT"/BuddyVerse/Games/Dots/DotsEngine.swift "$ROOT"/BuddyVerse/Games/Dots/DotsOnline.swift "$PK/Sources/GameLogic/"
 cp "$ROOT"/BuddyVerse/Games/Kindness/KindnessContent.swift "$PK/Sources/GameLogic/"
-for f in "$ROOT"/BuddyVerseTests/Expedition*Tests.swift "$ROOT"/BuddyVerseTests/CheckersTests.swift "$ROOT"/BuddyVerseTests/KindnessContentTests.swift; do
+for f in "$ROOT"/BuddyVerseTests/Expedition*Tests.swift "$ROOT"/BuddyVerseTests/CheckersTests.swift "$ROOT"/BuddyVerseTests/ConnectFourTests.swift "$ROOT"/BuddyVerseTests/DotsTests.swift "$ROOT"/BuddyVerseTests/KindnessContentTests.swift; do
   { echo "@testable import GameLogic"; cat "$f"; } > "$PK/Tests/GameLogicTests/$(basename "$f")"
 done
-cd "$PK" && swift test 2>&1 | grep -E "error:|Executed|failed|passed|Test Suite 'All" | tail -12
+cd "$PK" && swift test $SWIFT_TEST_ARGS 2>&1 | grep -E "error:|Executed|failed|passed|Test Suite .All" | tail -12

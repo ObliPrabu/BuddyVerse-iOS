@@ -54,6 +54,8 @@ enum AppFeedbackService {
         case "TICTACTOE": return "Tic-Tac-Toe"
         case "CHESS": return "Chess"
         case "CHECKERS": return "Checkers"
+        case "CONNECT4": return "Connect Four"
+        case "DOTS": return "Dots and Boxes"
         case "OASIS": return "Desert Oasis Race"
         case "CANOPY": return "Rainforest Canopy"
         case "MANSION": return "Haunted Mansion"

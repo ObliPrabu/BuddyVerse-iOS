@@ -71,6 +71,8 @@ struct WelcomeView: View {
         ("🔀", "Slide Puzzle", "Slide the numbers back into order.", "SLIDE"),
         ("♞", "Chess", "The classic game of kings. Play a friend or the bot.", "CHESS"),
         ("🔴", "Checkers", "Jump your way to victory! Play a friend, online, or the bot.", "CHECKERS"),
+        ("🟡", "Connect Four", "Get four in a row before your friend does. Play online, a friend, or the bot.", "CONNECT4"),
+        ("🔲", "Dots and Boxes", "Draw lines, close boxes, grab the most. Play online, a friend, or the bot.", "DOTS"),
         ("🪢", "Hangman", "Guess the word before the stickman is made.", "HANGMAN"),
         ("⚡", "Math Sprint", "Beat the clock with mental math. 3 levels.", "MATH")
     ]
@@ -445,12 +447,12 @@ struct WelcomeView: View {
     }
 
     // Mirrors WelcomeActivity.animateCountUp: counts 0 -> target over 1.5s with
-    // a decelerate (ease-out) curve, same hardcoded "Original games" total (36 after Checkers was added).
+    // a decelerate (ease-out) curve, same hardcoded "Original games" total (38 after Connect Four and Dots and Boxes were added).
     private func animateStats() {
         animateCountUp(target: 100) { statJokes = $0 }
         animateCountUp(target: 100) { statRiddles = $0 }
         animateCountUp(target: 100) { statTrivia = $0 }
-        animateCountUp(target: 36) { statGames = $0 }
+        animateCountUp(target: 38) { statGames = $0 }
         animateCountUp(target: GameCatalog.realMultiplayerGames.count) { statMultiplayer = $0 }
     }
 
