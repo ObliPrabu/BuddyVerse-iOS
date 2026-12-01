@@ -26,7 +26,8 @@ struct ConversationView: View {
 
     init(selection: GameSelection) {
         self.selection = selection
-        let pool = Self.allStarters
+        // Started from the Welcome screen's Kindness section? Then use the kindness-themed starters.
+        let pool = selection.gameType.hasPrefix("KIND_") ? KindnessContent.starters : Self.allStarters
         self.pool = pool
         var shuffled = pool.shuffled()
         let first = shuffled.isEmpty ? "Tap for a question!" : shuffled.removeLast()

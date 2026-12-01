@@ -40,7 +40,10 @@ struct TriviaView: View {
 
     init(selection: GameSelection) {
         self.selection = selection
-        let pool = Self.allQuestions
+        // Started from the Welcome screen's Kindness section? Then use the kindness-themed questions.
+        let pool = selection.gameType.hasPrefix("KIND_")
+            ? KindnessContent.trivia.map { Question(text: $0.question, options: $0.options, correctAnswer: $0.correct) }
+            : Self.allQuestions
         self.pool = pool
         let round = Self.drawRound(from: pool)
         _roundQuestions = State(initialValue: round)

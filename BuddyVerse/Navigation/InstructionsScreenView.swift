@@ -49,6 +49,10 @@ struct InstructionsScreenView: View {
         case "RIDDLES": return "Read a riddle and try to guess the answer!"
         case "TRIVIA": return "Answer multiple choice questions and test your knowledge."
         case "CONVERSATION": return "Answer questions and see what others are saying!"
+        case "KIND_JOKES": return "Read kind and funny jokes that spread smiles!"
+        case "KIND_RIDDLES": return "Read a riddle about kindness and try to guess the answer!"
+        case "KIND_TRIVIA": return "Answer multiple choice questions about kindness, helping and friendship."
+        case "KIND_CONVERSATION": return "Answer questions about kindness and see earlier answers from this phone!"
         default: return "Have fun playing!"
         }
     }

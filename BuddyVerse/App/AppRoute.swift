@@ -60,6 +60,11 @@ enum GameRouter {
         case "RIDDLES": RiddlesView(selection: selection)
         case "TRIVIA": TriviaView(selection: selection)
         case "CONVERSATION": ConversationView(selection: selection)
+        // The Welcome screen's Kindness section: the same four screens, switched to the kindness lists.
+        case "KIND_JOKES": JokesView(selection: selection)
+        case "KIND_RIDDLES": RiddlesView(selection: selection)
+        case "KIND_TRIVIA": TriviaView(selection: selection)
+        case "KIND_CONVERSATION": ConversationView(selection: selection)
         case "COUNT21": CountTo21View(selection: selection)
         case "TICTACTOE": TicTacToeView(selection: selection)
         case "CHESS": ChessView(selection: selection)

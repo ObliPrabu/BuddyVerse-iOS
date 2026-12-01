@@ -48,6 +48,17 @@ struct WelcomeView: View {
         ("💬", "Conversation Starters", "Fun questions to spark a chat. Answer, then pass it on.", "CONVERSATION")
     ]
 
+    // The Kindness section: the same four screens as Connect, with their own 100+ kindness-themed items each.
+    private let kindnessGames: [(emoji: String, title: String, subtitle: String, gameType: String)] = [
+        ("😊", "Kind Jokes", "100+ jokes that spread smiles and good feelings.", "KIND_JOKES"),
+        ("💡", "Kind Riddles", "100+ riddles about sharing, helping and friendship.", "KIND_RIDDLES"),
+        ("🌈", "Kind Trivia", "100+ questions about kind heroes, helpers and good manners.", "KIND_TRIVIA"),
+        ("💞", "Kind Conversation Starters", "100+ questions to talk about kindness together.", "KIND_CONVERSATION")
+    ]
+
+    // activity kindness_card_background.xml: solid #EF6C00.
+    private let kindnessCardBg = Color(hex: 0xEF6C00)
+
     private let freeGames: [(emoji: String, title: String, subtitle: String, gameType: String)] = [
         ("❌", "Tic-Tac-Toe", "Classic 3-in-a-row vs. the computer.", "TICTACTOE"),
         ("✊", "Rock Paper Scissors", "Best of 5 against the computer.", "RPS"),
@@ -238,6 +249,24 @@ struct WelcomeView: View {
 
     // MARK: - Connect / Free Games / Premium sections
 
+    private var kindnessSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\u{1F49B} Kindness")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(sectionTealColor)
+                .padding(.bottom, 10)
+            ForEach(kindnessGames, id: \.gameType) { game in
+                cardButton(
+                    emoji: game.emoji, title: game.title, subtitle: game.subtitle,
+                    subtitleColor: Color(hex: 0xFFF3E0), background: kindnessCardBg
+                ) {
+                    router.push(.instructionsChoice(GameSelection(gameType: game.gameType)))
+                }
+                .padding(.bottom, 10)
+            }
+        }
+    }
+
     private var mainSections: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Connect Together (Without Games)")
@@ -247,6 +276,8 @@ struct WelcomeView: View {
                 .padding(.bottom, 10)
 
             ForEach(Array(connectGames.enumerated()), id: \.element.gameType) { index, game in
+                // The Kindness section sits just before Conversation Starters.
+                if game.gameType == "CONVERSATION" { kindnessSection }
                 cardButton(
                     emoji: game.emoji, title: game.title, subtitle: game.subtitle,
                     subtitleColor: Color(hex: 0xE3F2FD), background: connectCardBg

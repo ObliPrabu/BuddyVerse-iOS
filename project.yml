@@ -170,6 +170,7 @@ targets:
       - path: BuddyVerse/Games/Chess/ChessOnline.swift
       - path: BuddyVerse/Games/Checkers/CheckersEngine.swift
       - path: BuddyVerse/Games/Checkers/CheckersOnline.swift
+      - path: BuddyVerse/Games/Kindness/KindnessContent.swift
       # The expedition mini-games' rules (everything in the folder except the SwiftUI screen).
       - path: BuddyVerse/Games/Expedition
         excludes:

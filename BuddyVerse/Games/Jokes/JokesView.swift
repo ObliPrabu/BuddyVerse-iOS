@@ -36,7 +36,8 @@ struct JokesView: View {
 
     init(selection: GameSelection) {
         self.selection = selection
-        let pool = Self.allJokes.map(Self.splitJoke)
+        // Started from the Welcome screen's Kindness section? Then use the kindness-themed jokes.
+        let pool = (selection.gameType.hasPrefix("KIND_") ? KindnessContent.jokes : Self.allJokes).map(Self.splitJoke)
         self.pool = pool
         var shuffled = pool.shuffled()
         let first = shuffled.isEmpty ? Joke(setup: "Tap the button for a joke!", punchline: "") : shuffled.removeLast()
