@@ -11,6 +11,7 @@ struct InstructionsScreenView: View {
     private var instructions: String {
         switch selection.gameType {
         case "TICTACTOE": return "Get three in a row (horizontal, vertical, or diagonal) to win!"
+        case "CHECKERS": return "Jump over the other side's pieces until none are left. You must take a piece when you can! Tap a piece, then tap where it goes."
         case "CHESS": return "Trap the other king! Tap a piece, then tap a highlighted square to move it."
         case "OASIS": return "Tap left and right in turn to run your camel to the oasis before sunset!"
         case "CANOPY": return "Tap to let go of the vine at just the right moment and land on the next branch!"
@@ -48,6 +49,10 @@ struct InstructionsScreenView: View {
         case "RIDDLES": return "Read a riddle and try to guess the answer!"
         case "TRIVIA": return "Answer multiple choice questions and test your knowledge."
         case "CONVERSATION": return "Answer questions and see what others are saying!"
+        case "KIND_JOKES": return "Read kind and funny jokes that spread smiles!"
+        case "KIND_RIDDLES": return "Read a riddle about kindness and try to guess the answer!"
+        case "KIND_TRIVIA": return "Answer multiple choice questions about kindness, helping and friendship."
+        case "KIND_CONVERSATION": return "Answer questions about kindness and see earlier answers from this phone!"
         default: return "Have fun playing!"
         }
     }

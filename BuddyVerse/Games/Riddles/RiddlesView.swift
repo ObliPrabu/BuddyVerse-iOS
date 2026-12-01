@@ -38,7 +38,10 @@ struct RiddlesView: View {
 
     init(selection: GameSelection) {
         self.selection = selection
-        let pool = Self.allRiddles
+        // Started from the Welcome screen's Kindness section? Then use the kindness-themed riddles.
+        let pool = selection.gameType.hasPrefix("KIND_")
+            ? KindnessContent.riddles.map { Riddle(question: $0.0, answer: $0.1) }
+            : Self.allRiddles
         self.pool = pool
         let round = Self.drawRound(from: pool)
         _roundRiddles = State(initialValue: round)
